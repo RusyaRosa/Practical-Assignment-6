@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Практична робота №6 — Screen States & Design Tokens</title>
+    <link rel="stylesheet" href="./tokens.css" />
+    <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+    <header class="topbar">
+    <div class="container topbar__inner">
+        <div>
+        <h1 class="topbar__title">Каталог проєктів</h1>
+        <p class="topbar__subtitle">Моделювання станів екрана та дизайн-система</p>
+    </div>
+
+    <div class="topbar__actions">
+        <nav class="view-tabs" aria-label="Навігація по розділах">
+            <button type="button" class="btn btn--secondary is-active" data-view-tab="catalog">
+            Каталог (States)
+        </button>
+        <button type="button" class="btn btn--secondary" data-view-tab="uikit">
+            UI-Kit / Токени
+        </button>
+        </nav>
+
+        <button type="button" class="btn btn--secondary" id="themeToggleBtn" aria-pressed="false">
+            Тема: Light
+        </button>
+    </div>
+    </div>
+</header>
+
+<main class="container main-layout">
+    <section id="view-catalog" aria-label="Каталог елементів">
+      <section class="controls-bar" aria-label="Панель керування станами та фільтрація">
+        <div class="state-switcher" role="group" aria-label="Перемикач станів екрана">
+          <button type="button" class="btn btn--secondary is-active" data-state-btn="content">Дані</button>
+          <button type="button" class="btn btn--secondary" data-state-btn="loading">Завантаження</button>
+          <button type="button" class="btn btn--secondary" data-state-btn="empty">Порожній</button>
+          <button type="button" class="btn btn--secondary" data-state-btn="error">Помилка</button>
+        </div>
+
+        <div class="filter-row">
+          <label class="sr-only" for="searchInput">Пошук елементів</label>
+          <input
+            id="searchInput"
+            class="field__input"
+            type="search"
+            placeholder="Фільтр за назвою або тегом..."
+          />
+          <button type="button" class="btn btn--primary" id="refreshBtn">Оновити</button>
+          <button type="button" class="btn btn--danger" id="clearAllBtn">Очистити список</button>
+        </div>
+      </section>
+      <div class="screen-state is-hidden" data-state="loading" aria-live="polite">
+        <div class="cards-grid">
+          <article class="card skeleton-card" aria-hidden="true">
+            <div class="skeleton-line skeleton-line--title"></div>
+            <div class="skeleton-line"></div>
+            <div class="skeleton-line skeleton-line--short"></div>
+          </article>
+          <article class="card skeleton-card" aria-hidden="true">
+            <div class="skeleton-line skeleton-line--title"></div>
+            <div class="skeleton-line"></div>
+            <div class="skeleton-line skeleton-line--short"></div>
+          </article>
+          <article class="card skeleton-card" aria-hidden="true">
+            <div class="skeleton-line skeleton-line--title"></div>
+            <div class="skeleton-line"></div>
+            <div class="skeleton-line skeleton-line--short"></div>
+          </article>
+          <article class="card skeleton-card" aria-hidden="true">
+            <div class="skeleton-line skeleton-line--title"></div>
+            <div class="skeleton-line"></div>
+            <div class="skeleton-line skeleton-line--short"></div>
+          </article>
+        </div>
+      </div>
+      <div class="screen-state" data-state="content">
+        <div class="cards-grid" id="cardsGrid"></div>
+      </div>
+      <div class="screen-state is-hidden" data-state="empty">
+        <div class="state-box">
+          <svg class="state-box__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+            <path d="M3 7h18M6 7v13a1 1 0 0 0 1 1h10a1 1 0 0 0 1-1V7M9 7V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v3" />
+          </svg>
+          <h2 class="state-box__title">Нічого не знайдено</h2>
+          <p class="state-box__text" id="emptyReason">
+            Список порожній або фільтр не повернув збігів. Відновіть початковий набір даних.
+          </p>
+          <button type="button" class="btn btn--primary" id="resetEmptyBtn">
+            Скинути фільтри / Відновити список
+          </button>
+        </div>
+      </div>
+      <div class="screen-state is-hidden" data-state="error" role="alert">
+        <div class="state-box state-box--error">
+          <svg class="state-box__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+            <circle cx="12" cy="12" r="9" />
+            <path d="M12 8v5M12 16h.01" />
+          </svg>
+          <h2 class="state-box__title">Помилка завантаження даних (HTTP 503)</h2>
+          <p class="state-box__text">
+            Сервіс тимчасово недоступний. Перевірте з'єднання та повторіть запит.
+          </p>
+          <button type="button" class="btn btn--danger" id="retryBtn">
+            Повторити спробу
+          </button>
+        </div>
+      </div>
+    </section>
+    <section id="view-uikit" class="is-hidden" aria-label="Бібліотека компонентів">
+      <div class="uikit-block">
+        <h2 class="section-title">Кнопки (Primary, Secondary, Danger)</h2>
+        <div class="uikit-row">
+          <button type="button" class="btn btn--primary" data-demo-btn="Primary">Primary Default</button>
+          <button type="button" class="btn btn--secondary" data-demo-btn="Secondary">Secondary Default</button>
+          <button type="button" class="btn btn--danger" data-demo-btn="Danger">Danger Default</button>
+          <button type="button" class="btn btn--primary" disabled>Primary Disabled</button>
+          <button type="button" class="btn btn--secondary" disabled>Secondary Disabled</button>
+          <button type="button" class="btn btn--danger" disabled>Danger Disabled</button>
+        </div>
+        <p class="demo-feedback is-hidden" id="demoBtnFeedback" role="status"></p>
+      </div>
+
+      <div class="uikit-block">
+        <h2 class="section-title">Поля форми та валідація</h2>
+        <form class="demo-form" id="demoForm" novalidate>
+          <div class="field">
+            <label class="field__label" for="demoEmail">Робоча пошта</label>
+            <input
+              id="demoEmail"
+              class="field__input is-invalid"
+              type="email"
+              value="invalid-email"
+              aria-describedby="demoEmailError"
+            />
+            <span class="field__error" id="demoEmailError">Введіть коректну адресу електронної пошти.</span>
+          </div>
+
+          <div class="field">
+            <label class="field__label" for="demoTitle">Назва елемента</label>
+            <input
+              id="demoTitle"
+              class="field__input"
+              type="text"
+              placeholder="Наприклад, Design Tokens Audit"
+              aria-describedby="demoTitleError"
+            />
+            <span class="field__error is-hidden" id="demoTitleError">Введіть назву елемента (мінімум 2 символи).</span>
+          </div>
+
+          <button type="submit" class="btn btn--primary">Перевірити форму</button>
+          <p class="form-status is-hidden" id="demoFormStatus" role="status"></p>
+        </form>
+      </div>
+
+      <div class="uikit-block">
+        <h2 class="section-title">Уніфікована картка контенту</h2>
+        <article class="card">
+          <div class="card__header">
+            <span class="badge">Component Token</span>
+            <span class="card__meta">v1.0</span>
+          </div>
+          <h3 class="card__title">Багаторівнева дизайн-система</h3>
+          <p class="card__body">
+            Оновлення теми змінює лише семантичні змінні в <code>:root[data-theme="dark"]</code>.
+          </p>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <script type="module" src="./app.js"></script>
+</body>
+</html>
